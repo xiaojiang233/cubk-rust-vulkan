@@ -17,3 +17,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_html5() {
         ("html5", 2, 0, 6.0, 88.0, 145.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_css3() {
+    let snapshot = CRABS[2];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("css3", 3, 0, 6.0, 73.0, 136.0)
+    );
+}
