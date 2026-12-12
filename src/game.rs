@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
 use std::path::PathBuf;
+#[cfg(not(target_arch = "wasm32"))]
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context, Result};
@@ -191,6 +192,9 @@ struct Rng(u64);
 
 impl Rng {
     fn new() -> Self {
+        #[cfg(target_arch = "wasm32")]
+        let t = unsafe { crate::seed() } as u64;
+        #[cfg(not(target_arch = "wasm32"))]
         let t = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_nanos() as u64).unwrap_or(0xC0FFEE);
         Self(t | 1)
     }
@@ -423,6 +427,9 @@ impl Game {
             dex,
             muted: self.muted,
         };
+        #[cfg(target_arch = "wasm32")]
+        crate::persist(&serde_json::to_string(&file).unwrap());
+        #[cfg(not(target_arch = "wasm32"))]
         if let Some(path) = save_path() {
             if let Some(dir) = path.parent() {
                 let _ = std::fs::create_dir_all(dir);
@@ -1633,6 +1640,10 @@ fn hit(rect: [f32; 4], x: f32, y: f32) -> bool {
     x >= rect[0] && x <= rect[0] + rect[2] && y >= rect[1] && y <= rect[1] + rect[3]
 }
 
+#[cfg(target_arch = "wasm32")]
+fn open_url(_: &str) { unsafe { crate::visit() } }
+
+#[cfg(not(target_arch = "wasm32"))]
 fn open_url(url: &str) {
     #[cfg(windows)]
     let mut launcher = std::process::Command::new("explorer.exe");
@@ -1731,9 +1742,13 @@ fn save_path() -> Option<PathBuf> {
 }
 
 fn load_save() -> SaveFile {
+    #[cfg(target_arch = "wasm32")]
+    let text = crate::restore();
+    #[cfg(not(target_arch = "wasm32"))]
     let Some(path) = save_path() else {
         return SaveFile::default();
     };
+    #[cfg(not(target_arch = "wasm32"))]
     let Ok(text) = std::fs::read_to_string(path) else {
         return SaveFile::default();
     };
