@@ -260,3 +260,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_docker() {
         ("docker", 25, 2, 0.7, 83.0, 182.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_kotlin() {
+    let snapshot = CRABS[29];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("kotlin", 26, 2, 0.7, 78.0, 184.0)
+    );
+}
