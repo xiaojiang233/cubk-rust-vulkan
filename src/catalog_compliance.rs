@@ -404,3 +404,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_zig() {
         ("zig", 65, 3, 0.5, 159.0, 207.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_haskell() {
+    let snapshot = CRABS[45];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("haskell", 70, 3, 0.5, 154.0, 199.0)
+    );
+}
