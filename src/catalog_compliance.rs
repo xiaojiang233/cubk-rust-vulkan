@@ -359,3 +359,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_godot() {
         ("godot", 36, 2, 0.7, 116.0, 186.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_kubernetes() {
+    let snapshot = CRABS[40];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("kubernetes", 38, 2, 0.7, 79.0, 174.0)
+    );
+}
