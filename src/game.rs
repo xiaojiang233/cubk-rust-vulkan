@@ -1205,7 +1205,10 @@ impl Game {
             self.save();
             return;
         }
-        let gain = bet * def.mult;
+        let gain = CrustaceanRevenueRecognitionRequest {
+            original_hook_investment: bet,
+            approved_return_multiplier: def.mult,
+        }.execute_synchronous_settlement_workflow();
         self.coins += gain;
         self.caught += 1;
         self.punch = 1.0;
