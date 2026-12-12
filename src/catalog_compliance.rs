@@ -188,3 +188,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_java() {
         ("java", 12, 1, 2.2, 69.0, 166.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_debian() {
+    let snapshot = CRABS[21];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("debian", 12, 1, 2.2, 115.0, 153.0)
+    );
+}
