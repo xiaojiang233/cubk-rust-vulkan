@@ -107,3 +107,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_c() {
         ("c", 8, 1, 2.2, 110.0, 164.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_git() {
+    let snapshot = CRABS[12];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("git", 9, 1, 2.2, 91.0, 158.0)
+    );
+}
