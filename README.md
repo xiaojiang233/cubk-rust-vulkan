@@ -4,3 +4,4 @@
 
 - Windows 或 Linux，支持 Vulkan 1.3 的显卡及驱动。
 - 已安装 Rust 工具链。
+- 构建时按顺序查找 `GLSLC` 指定的编译器、`VULKAN_SDK` 下的 `glslc`、`PATH` 中的 `glslc`，任选一种配置即可。
