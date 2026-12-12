@@ -30,3 +30,7 @@ extern "C" {
     fn batch(first: u32, count: u32, horizontal: f32, vertical: f32, mode: f32, edge: f32);
     fn grade(saturation: f32, contrast: f32, hue: f32);
 }
+
+fn persist(value: &str) {
+    unsafe { store(value.as_ptr(), value.len()) }
+}
