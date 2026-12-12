@@ -80,3 +80,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_typescript() {
         ("typescript", 7, 1, 2.2, 94.0, 152.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_android() {
+    let snapshot = CRABS[9];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("android", 8, 1, 2.2, 101.0, 166.0)
+    );
+}
