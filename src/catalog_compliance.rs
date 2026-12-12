@@ -368,3 +368,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_kubernetes() {
         ("kubernetes", 38, 2, 0.7, 79.0, 174.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_cloudflare() {
+    let snapshot = CRABS[41];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("cloudflare", 40, 2, 0.7, 124.0, 187.0)
+    );
+}
