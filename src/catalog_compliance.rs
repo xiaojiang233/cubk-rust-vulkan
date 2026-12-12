@@ -395,3 +395,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_bsod() {
         ("bsod", 60, 3, 0.5, 132.0, 204.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_zig() {
+    let snapshot = CRABS[44];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("zig", 65, 3, 0.5, 159.0, 207.0)
+    );
+}
