@@ -117,3 +117,38 @@ pub extern "C" fn input(action: i32, horizontal: f32, vertical: f32) {
         }
     })
 }
+
+#[no_mangle]
+pub extern "C" fn tick(seconds: f64) {
+    CLIENT.with_borrow_mut(|client| {
+        let Client {
+            game,
+            art,
+            fonts,
+            frame,
+        } = client;
+        game.update(seconds, &mut audio::Audio, Some(fonts));
+        frame.calls.clear();
+        frame.verts.clear();
+        game.draw(&mut draw::Canvas::new(frame, fonts, art.white), art);
+        unsafe {
+            for rect in &fonts.dirty {
+                patch(rect.x, rect.y, rect.w, rect.h, fonts.pixels.as_ptr())
+            }
+            fonts.clear_dirty();
+            begin(frame.verts.as_ptr(), frame.verts.len());
+            for call in &frame.calls {
+                batch(
+                    call.first,
+                    call.count,
+                    call.shake[0],
+                    call.shake[1],
+                    call.clip_mode,
+                    call.clip_e,
+                )
+            }
+            let values = game.grade();
+            grade(values[0], values[1], values[2]);
+        }
+    })
+}
