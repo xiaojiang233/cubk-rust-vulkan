@@ -341,3 +341,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_bun() {
         ("bun", 34, 2, 0.7, 119.0, 185.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_postgresql() {
+    let snapshot = CRABS[38];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("postgresql", 35, 2, 0.7, 98.0, 177.0)
+    );
+}
