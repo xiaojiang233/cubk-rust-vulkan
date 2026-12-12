@@ -449,3 +449,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_archlinux() {
         ("archlinux", 100, 3, 0.5, 163.0, 194.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_unsafe() {
+    let snapshot = CRABS[50];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("unsafe", 150, 4, 0.0, 42.0, 520.0)
+    );
+}
