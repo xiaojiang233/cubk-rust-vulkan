@@ -152,3 +152,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_mysql() {
         ("mysql", 10, 1, 2.2, 99.0, 155.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_nginx() {
+    let snapshot = CRABS[17];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("nginx", 10, 1, 2.2, 94.0, 158.0)
+    );
+}
