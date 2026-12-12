@@ -287,3 +287,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_react() {
         ("react", 28, 2, 0.7, 80.0, 189.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_svelte() {
+    let snapshot = CRABS[32];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("svelte", 29, 2, 0.7, 101.0, 187.0)
+    );
+}
