@@ -34,3 +34,9 @@ extern "C" {
 fn persist(value: &str) {
     unsafe { store(value.as_ptr(), value.len()) }
 }
+fn restore() -> String {
+    let mut bytes = vec![0; 65536];
+    let count = unsafe { load(bytes.as_mut_ptr(), bytes.len()) };
+    bytes.truncate(count);
+    String::from_utf8(bytes).unwrap_or_default()
+}
