@@ -422,3 +422,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_wasm() {
         ("wasm", 75, 3, 0.5, 145.0, 196.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_e404() {
+    let snapshot = CRABS[47];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("e404", 80, 3, 0.5, 138.0, 199.0)
+    );
+}
