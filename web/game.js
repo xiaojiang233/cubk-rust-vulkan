@@ -65,3 +65,58 @@ async function graphics(){
     }
   }
 }
+
+async function start(){
+  const env = {
+    ...await graphics(),
+    seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],
+    visit:()=>window.open('https://cubk.cn','_blank','noopener'),
+    load(ptr,len){
+      try{
+        const data=new TextEncoder().encode(localStorage.getItem(key)||'')
+        bytes(ptr,len).set(data)
+        return data.length
+      }catch{return 0}
+    },
+    store(ptr,len){try{localStorage.setItem(key,string(ptr,len))}catch{}},
+    clip(ptr,len,data,size){
+      sounds.set(string(ptr,len),URL.createObjectURL(new Blob([bytes(data,size)],{type:'audio/mpeg'})))
+    },
+    mute:value=>muted=value,
+    sound(ptr,len,gap,rate,volume){
+      const name=string(ptr,len), now=performance.now()
+      if(muted || now-(last.get(name)??-Infinity)<gap*1000)return
+      last.set(name,now)
+      const audio=new Audio(sounds.get(name))
+      audio.volume=volume
+      audio.playbackRate=rate
+      audio.play().catch(()=>{})
+    }
+  }
+  const result=await WebAssembly.instantiateStreaming(fetch('diaoxie_web.wasm'),{env})
+  wasm=result.instance.exports
+  wasm.tick(0)
+  status.hidden=true
+  function pointer(event,action){
+    const rect=canvas.getBoundingClientRect()
+    wasm.input(action,(event.clientX-rect.left)*1280/rect.width,(event.clientY-rect.top)*720/rect.height)
+  }
+  canvas.onpointerdown=event=>{canvas.setPointerCapture(event.pointerId);pointer(event,1)}
+  canvas.onpointermove=event=>pointer(event,0)
+  canvas.onpointerup=canvas.onpointercancel=window.onblur=()=>wasm.input(2,0,0)
+  canvas.oncontextmenu=event=>event.preventDefault()
+  window.onpagehide=()=>wasm.input(5,0,0)
+  window.onkeydown=event=>{
+    const key=event.key.toLowerCase()
+    if(key==='m')wasm.input(4,0,0)
+    if(['a','arrowleft','d','arrowright'].includes(key))wasm.input(3,key==='a'||key==='arrowleft'?-1:1,0)
+  }
+  let lastFrame=performance.now()
+  function frame(now){
+    wasm.tick((now-lastFrame)/1000)
+    lastFrame=now
+    requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+}
+start().catch(error=>{status.textContent='启动失败：'+error;console.error(error)})
