@@ -1,5 +1,7 @@
 # 钓蟹达人 · Rust + Vulkan
 
+**[在线试玩 WebAssembly 版](https://xn--yus296h.space/cubk-rust-vulkan/)** · 使用 WebGL 2，无需安装 Vulkan。点击开始，按住鼠标或触屏连续出钩。浏览器存档与桌面版分开保存。
+
 本项目是对 GitHub 用户 [cubk1](https://github.com/cubk1) 先生的[《钓蟹达人》](https://cubk.cn/rust/)的 **Rust + Vulkan 非官方重写版**。
 
 ## 环境要求
@@ -25,6 +27,20 @@ cargo run --release --locked
 - `A` / `D` 或 `←` / `→` 调整每钩金币，`M` 切换静音，`Esc` 保存并退出。
 
 ## 测试
+
+### 浏览器版构建
+
+在项目根目录运行以下命令，再通过本地 HTTP 服务器访问 `http://localhost:8000/`：
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo build --locked --manifest-path web/Cargo.toml --target wasm32-unknown-unknown --release --target-dir target
+mkdir -p target/site
+cp web/index.html web/game.js shaders/sprite.* fonts/*txt target/wasm32-unknown-unknown/release/diaoxie_web.wasm target/site/
+python3 -m http.server 8000 --directory target/site --bind 127.0.0.1
+```
+
+### 原生版测试
 
 运行项目测试：
 
