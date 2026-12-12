@@ -15,3 +15,18 @@ mod assets {
     #[folder = "../assets/snd"]
     pub struct Sounds;
 }
+
+extern "C" {
+    fn seed() -> u32;
+    fn visit();
+    fn store(ptr: *const u8, len: usize);
+    fn load(ptr: *mut u8, len: usize) -> usize;
+    fn clip(name: *const u8, len: usize, data: *const u8, size: usize);
+    fn sound(name: *const u8, len: usize, gap: f32, rate: f32, volume: f32);
+    fn mute(value: bool);
+    fn upload(slot: u32, width: u32, height: u32, data: *const u8);
+    fn patch(left: u32, top: u32, width: u32, height: u32, data: *const u8);
+    fn begin(data: *const draw::Vert, count: usize);
+    fn batch(first: u32, count: u32, horizontal: f32, vertical: f32, mode: f32, edge: f32);
+    fn grade(saturation: f32, contrast: f32, hue: f32);
+}
