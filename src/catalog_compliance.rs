@@ -71,3 +71,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_go() {
         ("go", 6, 1, 2.2, 115.0, 163.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_typescript() {
+    let snapshot = CRABS[8];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("typescript", 7, 1, 2.2, 94.0, 152.0)
+    );
+}
