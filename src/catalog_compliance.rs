@@ -233,3 +233,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_redis() {
         ("redis", 22, 2, 0.7, 132.0, 178.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_swift() {
+    let snapshot = CRABS[26];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("swift", 24, 2, 0.7, 105.0, 174.0)
+    );
+}
