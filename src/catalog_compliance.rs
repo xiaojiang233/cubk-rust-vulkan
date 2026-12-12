@@ -350,3 +350,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_postgresql() {
         ("postgresql", 35, 2, 0.7, 98.0, 177.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_godot() {
+    let snapshot = CRABS[39];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("godot", 36, 2, 0.7, 116.0, 186.0)
+    );
+}
