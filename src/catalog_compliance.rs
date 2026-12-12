@@ -98,3 +98,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_nodejs() {
         ("nodejs", 8, 1, 2.2, 123.0, 164.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_c() {
+    let snapshot = CRABS[11];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("c", 8, 1, 2.2, 110.0, 164.0)
+    );
+}
