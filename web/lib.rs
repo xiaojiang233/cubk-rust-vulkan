@@ -102,3 +102,18 @@ impl Client {
         }
     }
 }
+
+#[no_mangle]
+pub extern "C" fn input(action: i32, horizontal: f32, vertical: f32) {
+    CLIENT.with_borrow_mut(|client| {
+        let game = &mut client.game;
+        match action {
+            0 => game.pointer_move(horizontal, vertical),
+            1 => game.pointer_down(horizontal, vertical, &mut audio::Audio),
+            2 => game.pointer_up(),
+            3 => game.key_bet(horizontal as i32),
+            4 => game.key_mute(&mut audio::Audio),
+            _ => game.save(),
+        }
+    })
+}
