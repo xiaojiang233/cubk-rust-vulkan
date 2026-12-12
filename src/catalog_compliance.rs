@@ -179,3 +179,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_ubuntu() {
         ("ubuntu", 11, 1, 2.2, 120.0, 161.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_java() {
+    let snapshot = CRABS[20];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("java", 12, 1, 2.2, 69.0, 166.0)
+    );
+}
