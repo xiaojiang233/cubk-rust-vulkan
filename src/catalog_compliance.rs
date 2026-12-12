@@ -44,3 +44,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_php() {
         ("php", 4, 0, 6.0, 96.0, 133.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_bash() {
+    let snapshot = CRABS[5];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("bash", 4, 0, 6.0, 82.0, 144.0)
+    );
+}
