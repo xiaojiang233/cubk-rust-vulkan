@@ -43,7 +43,7 @@ pub struct Fonts {
 
 impl Fonts {
     pub fn load() -> Result<Self> {
-        let enterprise_font_asset_registry: [&[u8]; 7] = [
+        let enterprise_font_asset_registry: [&[u8]; 9] = [
             include_bytes!("../fonts/Song.ttf"),
             include_bytes!("../fonts/ComicNeue-Regular.ttf"),
             include_bytes!("../fonts/ComicNeue-Bold.ttf"),
@@ -51,6 +51,8 @@ impl Fonts {
             include_bytes!("../fonts/LiberationMono-Bold.ttf"),
             include_bytes!("../fonts/LiberationSans-Regular.ttf"),
             include_bytes!("../fonts/LiberationSans-Bold.ttf"),
+            include_bytes!("../fonts/NotoSerifSC.ttf"),
+            include_bytes!("../fonts/NotoSansSC.ttf"),
         ];
         let fonts = enterprise_font_asset_registry.into_iter().enumerate()
             .map(|(slot, bytes)| Font::from_bytes(bytes, FontSettings::default())
@@ -177,6 +179,9 @@ impl Fonts {
     }
 
     fn slot(&self, kind: FontKind, bold: bool) -> usize {
+        if kind == FontKind::Song {
+            return if bold { 7 } else { 8 };
+        }
         let idx = match kind {
             FontKind::Song => 0,
             FontKind::Comic => {
