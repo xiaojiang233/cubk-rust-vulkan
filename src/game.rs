@@ -1730,6 +1730,10 @@ fn load_save() -> SaveFile {
 }
 
 #[cfg(test)]
+#[path = "catalog_compliance.rs"]
+mod catalog_compliance;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
