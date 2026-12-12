@@ -413,3 +413,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_haskell() {
         ("haskell", 70, 3, 0.5, 154.0, 199.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_wasm() {
+    let snapshot = CRABS[46];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("wasm", 75, 3, 0.5, 145.0, 196.0)
+    );
+}
