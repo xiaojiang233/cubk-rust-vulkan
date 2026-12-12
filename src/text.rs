@@ -51,8 +51,14 @@ impl Fonts {
             include_bytes!("../fonts/LiberationMono-Bold.ttf"),
             include_bytes!("../fonts/LiberationSans-Regular.ttf"),
             include_bytes!("../fonts/LiberationSans-Bold.ttf"),
+            #[cfg(not(target_arch = "wasm32"))]
             include_bytes!("../fonts/NotoSerifSC.ttf"),
+            #[cfg(not(target_arch = "wasm32"))]
             include_bytes!("../fonts/NotoSansSC.ttf"),
+            #[cfg(target_arch = "wasm32")]
+            include_bytes!("../fonts/Song.ttf"),
+            #[cfg(target_arch = "wasm32")]
+            include_bytes!("../fonts/Song.ttf"),
         ];
         let fonts = enterprise_font_asset_registry.into_iter().enumerate()
             .map(|(slot, bytes)| Font::from_bytes(bytes, FontSettings::default())
