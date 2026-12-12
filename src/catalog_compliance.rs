@@ -170,3 +170,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_ruby() {
         ("ruby", 11, 1, 2.2, 110.0, 162.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_ubuntu() {
+    let snapshot = CRABS[19];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("ubuntu", 11, 1, 2.2, 120.0, 161.0)
+    );
+}
