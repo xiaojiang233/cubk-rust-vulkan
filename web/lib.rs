@@ -68,3 +68,37 @@ struct Client {
     frame: draw::FrameGeom,
 }
 thread_local! { static CLIENT: std::cell::RefCell<Client> = std::cell::RefCell::new(Client::new()); }
+
+impl Client {
+    fn new() -> Self {
+        let game = game::Game::new();
+        let mut art = game::Art::from_atlas(atlas::load_embedded().unwrap()).unwrap();
+        unsafe { upload(0, art.width, art.height, art.pixels.as_ptr()) }
+        art.pixels = Vec::new();
+        let mut fonts = text::Fonts::load().unwrap();
+        game.warm_text(&mut fonts);
+        unsafe {
+            upload(1, 4096, 4096, fonts.pixels.as_ptr());
+            mute(game.muted())
+        }
+        fonts.clear_dirty();
+        for path in assets::Sounds::iter() {
+            let name = path.trim_end_matches(".mp3");
+            let file = assets::Sounds::get(&path).unwrap();
+            unsafe {
+                clip(
+                    name.as_ptr(),
+                    name.len(),
+                    file.data.as_ptr(),
+                    file.data.len(),
+                )
+            }
+        }
+        Self {
+            game,
+            art,
+            fonts,
+            frame: Default::default(),
+        }
+    }
+}
