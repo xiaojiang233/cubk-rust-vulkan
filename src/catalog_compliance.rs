@@ -377,3 +377,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_cloudflare() {
         ("cloudflare", 40, 2, 0.7, 124.0, 187.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_lua() {
+    let snapshot = CRABS[42];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("lua", 50, 3, 0.5, 151.0, 198.0)
+    );
+}
