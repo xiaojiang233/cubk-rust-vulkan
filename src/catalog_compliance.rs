@@ -458,3 +458,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_unsafe() {
         ("unsafe", 150, 4, 0.0, 42.0, 520.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_corro() {
+    let snapshot = CRABS[51];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("corro", -5, 5, 5.0, 65.0, 135.0)
+    );
+}
