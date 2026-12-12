@@ -62,3 +62,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_perl() {
         ("perl", 5, 0, 6.0, 77.0, 135.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_go() {
+    let snapshot = CRABS[7];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("go", 6, 1, 2.2, 115.0, 163.0)
+    );
+}
