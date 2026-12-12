@@ -431,3 +431,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_e404() {
         ("e404", 80, 3, 0.5, 138.0, 199.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_vim() {
+    let snapshot = CRABS[48];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("vim", 90, 3, 0.5, 126.0, 202.0)
+    );
+}
