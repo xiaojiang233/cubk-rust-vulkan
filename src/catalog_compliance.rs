@@ -89,3 +89,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_android() {
         ("android", 8, 1, 2.2, 101.0, 166.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_nodejs() {
+    let snapshot = CRABS[10];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("nodejs", 8, 1, 2.2, 123.0, 164.0)
+    );
+}
