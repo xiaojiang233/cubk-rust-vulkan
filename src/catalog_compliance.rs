@@ -386,3 +386,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_lua() {
         ("lua", 50, 3, 0.5, 151.0, 198.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_bsod() {
+    let snapshot = CRABS[43];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("bsod", 60, 3, 0.5, 132.0, 204.0)
+    );
+}
