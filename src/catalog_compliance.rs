@@ -440,3 +440,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_vim() {
         ("vim", 90, 3, 0.5, 126.0, 202.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_archlinux() {
+    let snapshot = CRABS[49];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("archlinux", 100, 3, 0.5, 163.0, 194.0)
+    );
+}
