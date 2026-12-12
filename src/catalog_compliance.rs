@@ -8,3 +8,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_ferris() {
         ("ferris", 2, 0, 8.0, 102.0, 139.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_html5() {
+    let snapshot = CRABS[1];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("html5", 2, 0, 6.0, 88.0, 145.0)
+    );
+}
