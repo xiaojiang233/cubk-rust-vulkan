@@ -134,3 +134,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_dart() {
         ("dart", 9, 1, 2.2, 88.0, 164.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_python() {
+    let snapshot = CRABS[15];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("python", 10, 1, 2.2, 117.0, 150.0)
+    );
+}
