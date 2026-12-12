@@ -40,3 +40,23 @@ fn restore() -> String {
     bytes.truncate(count);
     String::from_utf8(bytes).unwrap_or_default()
 }
+
+mod audio {
+    pub struct Audio;
+    impl Audio {
+        pub fn set_muted(&mut self, value: bool) {
+            unsafe { super::mute(value) }
+        }
+        pub fn play(&mut self, name: &str, gap: Option<f32>, rate: f32, volume: f32) {
+            unsafe {
+                super::sound(
+                    name.as_ptr(),
+                    name.len(),
+                    gap.unwrap_or_default(),
+                    rate,
+                    volume,
+                )
+            }
+        }
+    }
+}
