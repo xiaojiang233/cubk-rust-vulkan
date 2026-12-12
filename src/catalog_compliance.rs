@@ -215,3 +215,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_cplusplus() {
         ("cplusplus", 20, 2, 0.7, 86.0, 184.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_csharp() {
+    let snapshot = CRABS[24];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("csharp", 22, 2, 0.7, 88.0, 179.0)
+    );
+}
