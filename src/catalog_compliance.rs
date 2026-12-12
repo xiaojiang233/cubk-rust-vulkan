@@ -143,3 +143,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_python() {
         ("python", 10, 1, 2.2, 117.0, 150.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_mysql() {
+    let snapshot = CRABS[16];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("mysql", 10, 1, 2.2, 99.0, 155.0)
+    );
+}
