@@ -3,3 +3,4 @@
 本项目是对 GitHub 用户 [cubk1](https://github.com/cubk1) 先生的[《钓蟹达人》](https://cubk.cn/rust/)的 **Rust + Vulkan 非官方重写版**。## 环境要求
 
 - Windows 或 Linux，支持 Vulkan 1.3 的显卡及驱动。
+- 已安装 Rust 工具链。
