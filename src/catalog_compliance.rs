@@ -35,3 +35,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_javascript() {
         ("javascript", 3, 0, 6.0, 85.0, 133.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_php() {
+    let snapshot = CRABS[4];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("php", 4, 0, 6.0, 96.0, 133.0)
+    );
+}
