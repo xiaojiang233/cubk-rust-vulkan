@@ -242,3 +242,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_swift() {
         ("swift", 24, 2, 0.7, 105.0, 174.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_mongodb() {
+    let snapshot = CRABS[27];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("mongodb", 24, 2, 0.7, 97.0, 180.0)
+    );
+}
