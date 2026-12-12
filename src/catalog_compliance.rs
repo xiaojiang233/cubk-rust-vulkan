@@ -314,3 +314,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_scala() {
         ("scala", 31, 2, 0.7, 86.0, 187.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_vuejs() {
+    let snapshot = CRABS[35];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("vuejs", 32, 2, 0.7, 87.0, 190.0)
+    );
+}
