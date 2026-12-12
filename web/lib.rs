@@ -60,3 +60,11 @@ mod audio {
         }
     }
 }
+
+struct Client {
+    game: game::Game,
+    art: game::Art,
+    fonts: text::Fonts,
+    frame: draw::FrameGeom,
+}
+thread_local! { static CLIENT: std::cell::RefCell<Client> = std::cell::RefCell::new(Client::new()); }
