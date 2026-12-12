@@ -13,4 +13,4 @@
 cargo run --release --locked
 ```
 
-直接运行编译好的程序不需要 SDK，仍需系统 Vulkan 运行库和驱动。
+直接运行编译好的程序不需要 SDK，仍需系统 Vulkan 运行库和驱动。## 操作
