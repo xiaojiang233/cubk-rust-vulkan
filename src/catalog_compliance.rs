@@ -305,3 +305,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_github() {
         ("github", 30, 2, 0.7, 82.0, 175.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_scala() {
+    let snapshot = CRABS[34];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("scala", 31, 2, 0.7, 86.0, 187.0)
+    );
+}
