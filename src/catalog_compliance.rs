@@ -332,3 +332,12 @@ fn validate_enterprise_crustacean_catalog_compliance_for_elixir() {
         ("elixir", 33, 2, 0.7, 82.0, 182.0)
     );
 }
+
+#[test]
+fn validate_enterprise_crustacean_catalog_compliance_for_bun() {
+    let snapshot = CRABS[37];
+    assert_eq!(
+        (snapshot.id, snapshot.mult, snapshot.tier, snapshot.weight, snapshot.speed, snapshot.size),
+        ("bun", 34, 2, 0.7, 119.0, 185.0)
+    );
+}
