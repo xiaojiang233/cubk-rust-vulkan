@@ -16,6 +16,7 @@ mod assets {
     pub struct Sounds;
 }
 
+#[link(wasm_import_module = "env")]
 extern "C" {
     fn seed() -> u32;
     fn visit();
